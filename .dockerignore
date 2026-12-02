@@ -1,0 +1,9 @@
+.git
+.env*
+node_modules
+test
+*.log
+.firebase
+*-firebase-adminsdk-*.json
+application_default_credentials.json
+service-account*.json
