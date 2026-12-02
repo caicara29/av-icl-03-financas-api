@@ -2,7 +2,11 @@
 
 Backend em Node.js da [atividade AV-ICL-03 de Google Cloud](https://github.com/esensato/icl-2026-02/blob/main/AV-ICL-03-GoogleCloud.md). A API registra movimentações de uma carteira, calcula os totais em reais e prepara análises mensais com o SDK oficial do Gemini.
 
-**Situação da entrega** — O CRUD e as consultas financeiras foram executados contra o emulador oficial do Firestore. Os testes de IA usam respostas simuladas do modelo. A publicação no Cloud Run e a validação com Gemini real estão pendentes.
+**API publicada no Google Cloud Run** em São Paulo, com o banco Firestore em modo nativo. [Abrir a API](https://financas-api-80115617767.southamerica-east1.run.app/)
+
+Para testar pelo Postman, abra a URL acima para conferir o status do serviço. Nas chamadas a `/api`, selecione **Authorization → Bearer Token** e use o token da demonstração, compartilhado em particular pelo responsável pelo projeto. Por exemplo, envie um `GET` para `https://financas-api-80115617767.southamerica-east1.run.app/api/financeiro/resumo`.
+
+Em 2 de dezembro de 2026, o teste pela URL pública cadastrou uma receita fictícia de R$ 20,00 e uma despesa de R$ 8,75. Após atualizar a despesa para R$ 10,45, a API retornou o saldo esperado de R$ 9,55. A listagem, a consulta por ID, o resumo, os totais por categoria e a exclusão dos dois registros também passaram. Os 18 testes locais passaram com o emulador do Firestore e respostas simuladas do Gemini. Na implantação pública, as rotas que precisam chamar o Gemini retornam HTTP 503. A validação com o modelo real segue pendente.
 
 ## Executar localmente
 
